@@ -56,7 +56,7 @@ void menuTim(Sistem& s) {
             }
         } else if (pilihan == 5) {
             int id;
-            std::cout << "ID tim yang dihapus: "
+            std::cout << "ID tim yang dihapus: ";
             std::cin >> id;
             std::cout << (hapusTim(s, id) ? "Tim dan relasinya dihapus.\n"
                                           : "Tim tidak ditemukan.\n");
@@ -121,7 +121,7 @@ void menuLapangan(Sistem& s) {
             }
         } else if (pilihan == 5) {
             std::string kode;
-            std::cout << "Kode lapangan yang dihapus: "
+            std::cout << "Kode lapangan yang dihapus: ";
             std::cin >> kode;
             std::cout << (hapusLapangan(s, kode) ? "Lapangan dan relasinya dihapus.\n"
                                                  : "Lapangan tidak ditemukan.\n");
