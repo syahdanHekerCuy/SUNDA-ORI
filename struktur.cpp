@@ -4,6 +4,23 @@
 
 namespace {
 
+bool tanggalValid(int tanggal) {
+    if (tanggal < 10000101 || tanggal > 99991231) return false;
+
+    int tahun = tanggal / 10000;
+    int bulan = (tanggal / 100) % 100;
+    int hari = tanggal % 100;
+    if (bulan < 1 || bulan > 12) return false;
+
+    const int hariPerBulan[] = {31, 28, 31, 30, 31, 30,
+                                31, 31, 30, 31, 30, 31};
+    int maksimumHari = hariPerBulan[bulan - 1];
+    bool kabisat = (tahun % 400 == 0) ||
+                   (tahun % 4 == 0 && tahun % 100 != 0);
+    if (bulan == 2 && kabisat) maksimumHari = 29;
+    return hari >= 1 && hari <= maksimumHari;
+}
+
 // Operasi dasar singly linked list.
 template <typename T>
 void insertFirst(T*& first, T* node) {
@@ -426,7 +443,7 @@ bool buatBooking(Sistem& s, int idTim, const std::string& kodeLapangan,
     Lapangan* lapangan = cariLapangan(s, kodeLapangan);
     bool success = false;
     if (tim != 0 && lapangan != 0 && !lapangan->perawatan &&
-        jamMulai >= 0 && jamMulai <= 23 && durasi > 0 &&
+        tanggalValid(tanggal) && jamMulai >= 0 && jamMulai <= 23 && durasi > 0 &&
         jamMulai + durasi <= 24 && !adaBentrok(s, lapangan, tanggal, jamMulai, durasi)) {
         Booking* node = new Booking;
         node->id = s.nextBookingId;
@@ -689,7 +706,7 @@ void buatBookingDenganInput(Sistem& s) {
     std::cin >> durasi;
     std::cout << "Sudah lunas? (1=ya, 0=belum): ";
     std::cin >> statusBayar;
-    bool valid = tanggal >= 10000101 && tanggal <= 99991231 &&
+    bool valid = tanggalValid(tanggal) &&
                  jamMulai >= 0 && jamMulai <= 23 && durasi > 0 &&
                  jamMulai + durasi <= 24;
     if (valid) {
@@ -699,7 +716,7 @@ void buatBookingDenganInput(Sistem& s) {
             std::cout << "Booking gagal. Cek ID, lapangan, perawatan, jam, dan bentrok.\n";
         }
     } else {
-        std::cout << "Input tanggal, jam, atau durasi tidak valid. Booking harus selesai pada hari yang sama.\n";
+        std::cout << "Tanggal kalender, jam, atau durasi tidak valid. Booking harus selesai pada hari yang sama.\n";
     }
 }
 
