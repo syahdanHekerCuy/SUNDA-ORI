@@ -32,7 +32,7 @@ struct Booking {
 };
 
 struct NodeBST {
-    int key;           
+    long long key;     
     Booking* booking;
     NodeBST* left;
     NodeBST* right;
@@ -87,7 +87,7 @@ void tampilkanSemuaBookingAktif(Sistem& s);
 void tampilkanBSTInOrder(Sistem& s);
 void tampilkanBSTPreOrder(Sistem& s);
 void tampilkanBSTPostOrder(Sistem& s);
-void cariBookingDenganKey(Sistem& s, int key);
+void cariBookingDenganKey(Sistem& s, long long key);
 void tampilkanJadwalTanggal(Sistem& s, int tanggal);
 void tampilkanInfoBST(Sistem& s);
 bool hapusNodeBSTBerdasarkanBooking(Sistem& s, int idBooking);
