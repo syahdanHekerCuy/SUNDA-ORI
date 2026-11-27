@@ -221,7 +221,7 @@ void menuBST(Sistem& s) {
     }
 }
 
-}
+} // namespace
 
 int main() {
     Sistem sistem;
