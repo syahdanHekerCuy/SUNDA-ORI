@@ -49,6 +49,14 @@ struct Sistem {
 
 void initSistem(Sistem& s);
 
+// Operasi list dasar (insertFirst, insertLast, insertAfter, delete).
+bool sisipTimSetelah(Sistem& s, int idPosisi, const std::string& nama,
+                     const std::string& kapten, const std::string& noHP);
+bool sisipLapanganSetelah(Sistem& s, const std::string& kodePosisi,
+                          const std::string& kode, const std::string& jenis,
+                          int tarifPerJam, bool perawatan);
+bool hapusBookingRelasi(Sistem& s, int idBooking);
+
 bool tambahTim(Sistem& s, const std::string& nama, const std::string& kapten,
                const std::string& noHP);
 Tim* cariTim(Sistem& s, int id);
