@@ -21,6 +21,23 @@ void insertLast(T*& first, T* node) {
     }
 }
 template <typename T>
+bool deleteNode(T*& first, T* target) {
+    if (first == 0 || target == 0) return false;
+    if (first == target) {
+        first = first->next;
+        delete target;
+        return true;
+    }
+    T* previous = first;
+    while (previous->next != 0 && previous->next != target)
+        previous = previous->next;
+    if (previous->next == 0) return false;
+    previous->next = target->next;
+    delete target;
+    return true;
+}
+
+template <typename T>
 bool insertAfter(T* posisi, T* node) {
     if (posisi == 0 || node == 0) return false;
     node->next = posisi->next;
@@ -42,11 +59,11 @@ bool kodeLapanganSudahAda(Sistem& s, const std::string& kode) {
 void sisipBST(NodeBST*& root, Booking* booking) {
     if (root == 0) {
         root = new NodeBST;
-        root->key = booking->tanggal * 100 + booking->jamMulai;
+        root->key = static_cast<long long>(booking->tanggal) * 100 + booking->jamMulai;
         root->booking = booking;
         root->left = 0;
         root->right = 0;
-    } else if (booking->tanggal * 100 + booking->jamMulai < root->key) {
+    } else if (static_cast<long long>(booking->tanggal) * 100 + booking->jamMulai < root->key) {
         sisipBST(root->left, booking);
     } else {
         // Key kembar selalu dimasukkan ke subtree kanan.
@@ -145,7 +162,7 @@ bool hapusBSTDenganID(NodeBST*& root, int idBooking) {
     return removed;
 }
 
-void cariKeyRekursif(NodeBST* root, int key, bool& found) {
+void cariKeyRekursif(NodeBST* root, long long key, bool& found) {
     if (root != 0) {
         if (root->key == key) {
             printBooking(root->booking);
@@ -199,12 +216,7 @@ bool hapusBookingInternal(Sistem& s, int idBooking) {
     }
     if (found) {
         hapusBSTDenganID(s.rootJadwal, idBooking);
-        if (previous == 0) {
-            s.firstBooking = current->next;
-        } else {
-            previous->next = current->next;
-        }
-        delete current;
+        deleteNode(s.firstBooking, current);
     }
     return found;
 }
@@ -235,7 +247,7 @@ void hapusRelasiLapangan(Sistem& s, Lapangan* lapangan) {
 
 void tampilkanSesiAktifTanggal(NodeBST* root, int tanggal, bool& ada) {
     if (root != 0) {
-        int tanggalKey = root->key / 100;
+        int tanggalKey = static_cast<int>(root->key / 100);
         if (tanggalKey >= tanggal) {
             tampilkanSesiAktifTanggal(root->left, tanggal, ada);
         }
@@ -340,12 +352,7 @@ bool hapusTim(Sistem& s, int id) {
     }
     if (found) {
         hapusRelasiTim(s, id);
-        if (previous == 0) {
-            s.firstTim = current->next;
-        } else {
-            previous->next = current->next;
-        }
-        delete current;
+        deleteNode(s.firstTim, current);
     }
     return found;
 }
@@ -414,12 +421,7 @@ bool hapusLapangan(Sistem& s, const std::string& kode) {
     }
     if (found) {
         hapusRelasiLapangan(s, current);
-        if (previous == 0) {
-            s.firstLapangan = current->next;
-        } else {
-            previous->next = current->next;
-        }
-        delete current;
+        deleteNode(s.firstLapangan, current);
     }
     return found;
 }
@@ -635,7 +637,7 @@ void tampilkanBSTPostOrder(Sistem& s) {
     printPostOrder(s.rootJadwal);
 }
 
-void cariBookingDenganKey(Sistem& s, int key) {
+void cariBookingDenganKey(Sistem& s, long long key) {
     bool found = false;
     cariKeyRekursif(s.rootJadwal, key, found);
     if (!found) {
