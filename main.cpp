@@ -10,9 +10,10 @@ void menuTim(Sistem& s) {
     while (pilihan != 0) {
         std::cout << "\n=== MENU TIM ===\n"
                   << "1. Tambah tim\n"
-                  << "2. Tampilkan semua tim\n"
-                  << "3. Cari tim\n"
-                  << "4. Hapus tim beserta booking\n"
+                  << "2. Tambah tim setelah ID tertentu (insertAfter)\n"
+                  << "3. Tampilkan semua tim\n"
+                  << "4. Cari tim\n"
+                  << "5. Hapus tim beserta booking\n"
                   << "0. Kembali\nPilihan: ";
         std::cin >> pilihan;
         if (pilihan == 1) {
@@ -29,8 +30,19 @@ void menuTim(Sistem& s) {
             tambahTim(s, nama, kapten, noHP);
             std::cout << "Tim berhasil ditambahkan.\n";
         } else if (pilihan == 2) {
-            tampilkanTim(s);
+            int idPosisi;
+            std::string nama, kapten, noHP;
+            std::cout << "Sisipkan setelah ID tim: ";
+            std::cin >> idPosisi;
+            std::cin.ignore(10000, '\n');
+            std::cout << "Nama tim: "; std::getline(std::cin, nama);
+            std::cout << "Nama kapten: "; std::getline(std::cin, kapten);
+            std::cout << "Nomor HP: "; std::getline(std::cin, noHP);
+            std::cout << (sisipTimSetelah(s, idPosisi, nama, kapten, noHP)
+                          ? "Tim berhasil disisipkan.\n" : "ID posisi tidak ditemukan.\n");
         } else if (pilihan == 3) {
+            tampilkanTim(s);
+        } else if (pilihan == 4) {
             int id;
             std::cout << "ID tim: ";
             std::cin >> id;
@@ -42,9 +54,9 @@ void menuTim(Sistem& s) {
                           << " | Kapten: " << tim->kapten
                           << " | HP: " << tim->noHP << '\n';
             }
-        } else if (pilihan == 4) {
+        } else if (pilihan == 5) {
             int id;
-            std::cout << "ID tim yang dihapus: ";
+            std::cout << "ID tim yang dihapus: "
             std::cin >> id;
             std::cout << (hapusTim(s, id) ? "Tim dan relasinya dihapus.\n"
                                           : "Tim tidak ditemukan.\n");
@@ -59,9 +71,10 @@ void menuLapangan(Sistem& s) {
     while (pilihan != 0) {
         std::cout << "\n=== MENU LAPANGAN ===\n"
                   << "1. Tambah lapangan\n"
-                  << "2. Tampilkan semua lapangan\n"
-                  << "3. Ubah status perawatan\n"
-                  << "4. Hapus lapangan beserta booking\n"
+                  << "2. Tambah lapangan setelah kode tertentu (insertAfter)\n"
+                  << "3. Tampilkan semua lapangan\n"
+                  << "4. Ubah status perawatan\n"
+                  << "5. Hapus lapangan beserta booking\n"
                   << "0. Kembali\nPilihan: ";
         std::cin >> pilihan;
         if (pilihan == 1) {
@@ -83,8 +96,18 @@ void menuLapangan(Sistem& s) {
                 std::cout << "Gagal. Tarif harus positif dan kode harus unik.\n";
             }
         } else if (pilihan == 2) {
-            tampilkanLapangan(s);
+            std::string posisi, kode, jenis;
+            int tarif, perawatan;
+            std::cout << "Sisipkan setelah kode lapangan: "; std::cin >> posisi;
+            std::cout << "Kode baru: "; std::cin >> kode;
+            std::cout << "Jenis (futsal/badminton/basket): "; std::cin >> jenis;
+            std::cout << "Tarif per jam: "; std::cin >> tarif;
+            std::cout << "Sedang perawatan? (1=ya, 0=tidak): "; std::cin >> perawatan;
+            std::cout << (sisipLapanganSetelah(s, posisi, kode, jenis, tarif, perawatan == 1)
+                          ? "Lapangan berhasil disisipkan.\n" : "Gagal menyisipkan lapangan.\n");
         } else if (pilihan == 3) {
+            tampilkanLapangan(s);
+        } else if (pilihan == 4) {
             std::string kode;
             int perawatan;
             std::cout << "Kode lapangan: ";
@@ -96,9 +119,9 @@ void menuLapangan(Sistem& s) {
             } else {
                 std::cout << "Lapangan tidak ditemukan.\n";
             }
-        } else if (pilihan == 4) {
+        } else if (pilihan == 5) {
             std::string kode;
-            std::cout << "Kode lapangan yang dihapus: ";
+            std::cout << "Kode lapangan yang dihapus: "
             std::cin >> kode;
             std::cout << (hapusLapangan(s, kode) ? "Lapangan dan relasinya dihapus.\n"
                                                  : "Lapangan tidak ditemukan.\n");
@@ -209,8 +232,8 @@ void menuBST(Sistem& s) {
         } else if (pilihan == 3) {
             tampilkanBSTPostOrder(s);
         } else if (pilihan == 4) {
-            int key;
-            std::cout << "Key (tanggal*100 + jam): ";
+            long long key;
+            std::cout << "Key (YYYYMMDDHH, contoh 2026112719): ";
             std::cin >> key;
             cariBookingDenganKey(s, key);
         } else if (pilihan == 5) {
