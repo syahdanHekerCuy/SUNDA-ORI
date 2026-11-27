@@ -4,6 +4,29 @@
 
 namespace {
 
+// Operasi dasar singly linked list.
+template <typename T>
+void insertFirst(T*& first, T* node) {
+    node->next = first;
+    first = node;
+}
+template <typename T>
+void insertLast(T*& first, T* node) {
+    node->next = 0;
+    if (first == 0) first = node;
+    else {
+        T* current = first;
+        while (current->next != 0) current = current->next;
+        current->next = node;
+    }
+}
+template <typename T>
+bool insertAfter(T* posisi, T* node) {
+    if (posisi == 0 || node == 0) return false;
+    node->next = posisi->next;
+    posisi->next = node;
+    return true;
+}
 bool kodeLapanganSudahAda(Sistem& s, const std::string& kode) {
     Lapangan* current = s.firstLapangan;
     bool found = false;
@@ -237,6 +260,35 @@ void initSistem(Sistem& s) {
     s.nextBookingId = 1;
 }
 
+bool sisipTimSetelah(Sistem& s, int idPosisi, const std::string& nama,
+                     const std::string& kapten, const std::string& noHP) {
+    Tim* posisi = cariTim(s, idPosisi);
+    if (posisi == 0) return false;
+    Tim* node = new Tim;
+    node->id = s.nextTimId++;
+    node->nama = nama;
+    node->kapten = kapten;
+    node->noHP = noHP;
+    node->next = 0;
+    return insertAfter(posisi, node);
+}
+bool sisipLapanganSetelah(Sistem& s, const std::string& kodePosisi,
+                          const std::string& kode, const std::string& jenis,
+                          int tarifPerJam, bool perawatan) {
+    Lapangan* posisi = cariLapangan(s, kodePosisi);
+    if (posisi == 0 || tarifPerJam <= 0 || kodeLapanganSudahAda(s, kode))
+        return false;
+    Lapangan* node = new Lapangan;
+    node->kode = kode;
+    node->jenis = jenis;
+    node->tarifPerJam = tarifPerJam;
+    node->perawatan = perawatan;
+    node->next = 0;
+    return insertAfter(posisi, node);
+}
+bool hapusBookingRelasi(Sistem& s, int idBooking) {
+    return hapusBookingInternal(s, idBooking);
+}
 bool tambahTim(Sistem& s, const std::string& nama, const std::string& kapten,
                const std::string& noHP) {
     Tim* node = new Tim;
@@ -244,9 +296,7 @@ bool tambahTim(Sistem& s, const std::string& nama, const std::string& kapten,
     node->nama = nama;
     node->kapten = kapten;
     node->noHP = noHP;
-    node->next = 0;
-    node->next = s.firstTim;
-    s.firstTim = node;
+    insertFirst(s.firstTim, node);
     s.nextTimId = s.nextTimId + 1;
     return true;
 }
@@ -309,16 +359,7 @@ bool tambahLapangan(Sistem& s, const std::string& kode, const std::string& jenis
         node->jenis = jenis;
         node->tarifPerJam = tarifPerJam;
         node->perawatan = perawatan;
-        node->next = 0;
-        if (s.firstLapangan == 0) {
-            s.firstLapangan = node;
-        } else {
-            Lapangan* current = s.firstLapangan;
-            while (current->next != 0) {
-                current = current->next;
-            }
-            current->next = node;
-        }
+        insertLast(s.firstLapangan, node);
         success = true;
     }
     return success;
@@ -400,9 +441,7 @@ bool buatBooking(Sistem& s, int idTim, const std::string& kodeLapangan,
         node->batal = false;
         node->tim = tim;
         node->lapangan = lapangan;
-        node->next = 0;
-        node->next = s.firstBooking;
-        s.firstBooking = node;
+        insertFirst(s.firstBooking, node);
         sisipBST(s.rootJadwal, node);
         s.nextBookingId = s.nextBookingId + 1;
         success = true;
