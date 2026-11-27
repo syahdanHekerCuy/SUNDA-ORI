@@ -203,14 +203,12 @@ bool adaBentrok(Sistem& s, Lapangan* lapangan, int tanggal,
 }
 
 bool hapusBookingInternal(Sistem& s, int idBooking) {
-    Booking* previous = 0;
     Booking* current = s.firstBooking;
     bool found = false;
     while (current != 0 && !found) {
         if (current->id == idBooking) {
             found = true;
         } else {
-            previous = current;
             current = current->next;
         }
     }
@@ -339,14 +337,12 @@ void tampilkanTim(Sistem& s) {
 }
 
 bool hapusTim(Sistem& s, int id) {
-    Tim* previous = 0;
     Tim* current = s.firstTim;
     bool found = false;
     while (current != 0 && !found) {
         if (current->id == id) {
             found = true;
         } else {
-            previous = current;
             current = current->next;
         }
     }
@@ -408,14 +404,12 @@ bool ubahStatusPerawatan(Sistem& s, const std::string& kode, bool perawatan) {
 }
 
 bool hapusLapangan(Sistem& s, const std::string& kode) {
-    Lapangan* previous = 0;
     Lapangan* current = s.firstLapangan;
     bool found = false;
     while (current != 0 && !found) {
         if (current->kode == kode) {
             found = true;
         } else {
-            previous = current;
             current = current->next;
         }
     }
